@@ -9,7 +9,7 @@ summary: A pixel-art MMORPG. I design it, build it and run it.
 tech: [C# / .NET 10, ASP.NET Core, WPF / XAML, Haxe / OpenFL, PostgreSQL, Redis, Kubernetes, Argo CD]
 cover: /media/arcana/main-menu.jpg
 coverAlt: Arcana's main menu
-video: hUZl8HxzW1o
+video: _hQZ4wU-gng
 stats:
   - { value: '818', label: 'player accounts' }
   - { value: '2,000+', label: 'of my commits' }
