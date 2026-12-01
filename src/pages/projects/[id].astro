@@ -2,7 +2,6 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
-import { videoDate } from '../../data/videos';
 
 export async function getStaticPaths() {
   const rank = { professional: 0, studio: 1, earlier: 2 };
@@ -33,7 +32,7 @@ const mark = (l: string) => (l.startsWith('+') ? 'add' : l.startsWith('-') ? 'de
     {d.tech.length > 0 && <div class="facts">{d.tech.map((t) => <span class="chip">{t}</span>)}</div>}
   </header>
 
-  {d.video && <YouTube id={d.video} title={`${d.title} gameplay`} date={videoDate(d.video)} />}
+  {d.video && <YouTube id={d.video} title={`${d.title} gameplay`} />}
   {showShot && <figure class="hero-media"><img src={d.cover} alt={d.coverAlt ?? ''} /></figure>}
   {!d.video && !showShot && d.snippet && (
     <figure class="code-figure">

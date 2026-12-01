@@ -9,7 +9,7 @@ summary: A pixel-art MMORPG. I design it, build it and run it.
 tech: [C# / .NET 10, ASP.NET Core, WPF / XAML, Haxe / OpenFL, PostgreSQL, Redis, Kubernetes, Argo CD]
 cover: /media/arcana/main-menu.jpg
 coverAlt: Arcana's main menu
-video: _hQZ4wU-gng
+video: OpRK0QpwAMU
 stats:
   - { value: '818', label: 'player accounts' }
   - { value: '2,000+', label: 'of my commits' }
@@ -74,6 +74,7 @@ More on [my C# and .NET work](/projects/csharp-dotnet).
 - [Summoner Showcase](https://www.youtube.com/watch?v=FiEjzFGnL5Y), Jun 2025
 - [Item Leveling Showcase](https://www.youtube.com/watch?v=o_K_tfyDBZI), Jun 2025
 - [Crafting Station Showcase](https://www.youtube.com/watch?v=MMVDr1D3cBE), Jun 2025
+- [Forging, Enchanting, Battle Pass](https://www.youtube.com/watch?v=_hQZ4wU-gng), Oct 2026
 
 ## History
 

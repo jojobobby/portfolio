@@ -1,16 +1,20 @@
 ---
 // Privacy-friendly YouTube embed: no cookies until the visitor presses play.
 // YouTube picks quality mostly from the player's size, so give it room; vq is only a hint.
-interface Props { id: string; title: string; date?: string }
-const { id, title, date } = Astro.props;
+// The caption (credit and upload date) comes from src/data/videos.json.
+import { findVideo, stamp } from '../data/videos';
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+const v = findVideo(id);
+const full = v?.by ? `${title} by ${v.by}` : title;
 ---
 <div class="video">
   <iframe
     src={`https://www.youtube-nocookie.com/embed/${id}?rel=0&vq=hd1080`}
-    title={title}
+    title={full}
     loading="lazy"
     allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
     allowfullscreen
   ></iframe>
 </div>
-{date && <p class="video__date">{title}, {date}</p>}
+{v && <p class="video__date">{full}, {stamp(v.date)}</p>}

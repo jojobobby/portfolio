@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import ProjectTile from '../components/ProjectTile.astro';
 import YouTube from '../components/YouTube.astro';
 import { SITE } from '../site';
-import { videos, stamp, videoDate } from '../data/videos';
+import { videos, stamp } from '../data/videos';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const professional = all.filter((p) => p.data.section === 'professional');
@@ -57,7 +57,7 @@ const highlights = [
       </div>
     </div>
     <div class="hero__video">
-      <YouTube id="_hQZ4wU-gng" title="Arcana: forging, enchanting and the battle pass" date={videoDate('_hQZ4wU-gng')} />
+      <YouTube id="OpRK0QpwAMU" title="Arcana gameplay" />
     </div>
   </section>
 
