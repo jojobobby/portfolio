@@ -43,7 +43,7 @@ npm run build    # static site in dist/
   notifications after a one-time confirm link, and every reply email has an unsubscribe link.
   The server also stores the visitor IP and a random browser ID for spam limits.
 - **Videos:** every 6 hours it reads the @RalphOfc channel and stores each video's id, title,
-  upload date and thumbnail (never the video). The Videos page reads `/api/videos`.
+  upload date and thumbnail (never the video), and removes videos no longer on the channel. The Videos page reads `/api/videos`.
 - **Moderation:** `curl -X DELETE -H "Authorization: Bearer $ADMIN_TOKEN" https://rrobinson.me/api/comments/<id>`
 
 Secret `portfolio-api` (namespace `portfolio`, out of band): `DATABASE_URL`, `ADMIN_TOKEN`,

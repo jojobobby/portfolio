@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateComment, clientIp, isAdmin, LIMITS } from '../lib.mjs';
-import { parseDateText, collect } from '../youtube.mjs';
+import { parseDateText, collect, toPrune } from '../youtube.mjs';
 
 const ok = { post: 'pvp-at-10-tps', name: ' Ralph ', body: 'Nice post', deviceId: 'abcdef12-3456', email: '' };
 
@@ -45,6 +45,14 @@ test('collect finds videos and the next-page token anywhere in the page data', (
   const out = collect(page);
   assert.deepEqual(out.items, [{ id: 'abcdefghijk', title: 'Hi' }]);
   assert.equal(out.next, 'T');
+});
+test('prunes videos gone from the channel, never on a partial or short read', () => {
+  const stored = ['a', 'b', 'c', 'd'];
+  const items = (...ids) => ids.map((id) => ({ id, title: '' }));
+  assert.deepEqual(toPrune(stored, { items: items('a', 'b', 'c', 'e'), complete: true }), ['d']);
+  assert.deepEqual(toPrune(stored, { items: items('a', 'b', 'c'), complete: false }), []);
+  assert.deepEqual(toPrune(stored, { items: [], complete: true }), []);
+  assert.deepEqual(toPrune(stored, { items: items('a'), complete: true }), []);
 });
 test('strips control and invisible characters but keeps newlines', () => {
   const flip = String.fromCharCode(0x202e);

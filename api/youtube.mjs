@@ -33,7 +33,16 @@ async function channelVideos(handle) {
     collect(await res.json(), out);
   }
   const seen = new Set();
-  return out.items.filter((v) => v.id && !seen.has(v.id) && seen.add(v.id));
+  // complete: every page was read, so a video missing from the list is gone from the channel.
+  return { items: out.items.filter((v) => v.id && !seen.has(v.id) && seen.add(v.id)), complete: !out.next };
+}
+
+/** Ids stored but no longer on the channel. Prunes nothing on a partial or suspiciously short read. Exported for tests. */
+export function toPrune(storedIds, channel) {
+  if (!channel.complete || channel.items.length === 0) return [];
+  const live = new Set(channel.items.map((v) => v.id));
+  const gone = storedIds.filter((id) => !live.has(id));
+  return gone.length > storedIds.length / 2 ? [] : gone;
 }
 
 const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
@@ -83,9 +92,16 @@ export async function migrateVideos(db) {
   `);
 }
 
-/** One sync. New videos get their date and thumbnail; titles are refreshed; nothing is ever deleted. */
+/** One sync. New videos get their date and thumbnail; titles are refreshed; videos gone from the channel are removed. */
 export async function syncVideos(db, handle) {
-  const list = await channelVideos(handle);
+  const channel = await channelVideos(handle);
+  const list = channel.items;
+  const { rows: stored } = await db.query('SELECT id FROM videos');
+  const gone = toPrune(stored.map((r) => r.id), channel);
+  if (gone.length) {
+    await db.query('DELETE FROM videos WHERE id = ANY($1)', [gone]);
+    console.log(`video sync: removed ${gone.length} no longer on the channel: ${gone.join(', ')}`);
+  } else if (!channel.complete) console.warn('video sync: channel list read only in part, nothing removed');
   let added = 0;
   for (const v of list) {
     const { rows } = await db.query('SELECT published_on IS NOT NULL AS dated, thumb IS NOT NULL AS has_thumb FROM videos WHERE id = $1', [v.id]);
@@ -102,7 +118,7 @@ export async function syncVideos(db, handle) {
     added++;
   }
   await db.query(`INSERT INTO video_sync (id, last_run) VALUES (1, now()) ON CONFLICT (id) DO UPDATE SET last_run = now()`);
-  return { seen: list.length, updated: added };
+  return { seen: list.length, updated: added, removed: gone.length };
 }
 
 /** Run a sync now if the last one is over 6 hours old, then every 6 hours. Only one replica syncs at a time. */
@@ -116,7 +132,7 @@ export function scheduleVideoSync(db, handle) {
         const { rows } = await c.query('SELECT last_run FROM video_sync WHERE id = 1');
         if (rows[0]?.last_run && Date.now() - new Date(rows[0].last_run).getTime() < SIX_HOURS - 60_000) return;
         const r = await syncVideos(db, handle);
-        console.log(`video sync: ${r.seen} on the channel, ${r.updated} new or refreshed`);
+        console.log(`video sync: ${r.seen} on the channel, ${r.updated} new or refreshed, ${r.removed} removed`);
       } finally { await c.query('SELECT pg_advisory_unlock(424243)'); }
     } catch (e) { console.error('video sync failed:', e.message); }
     finally { c.release(); }
