@@ -26,7 +26,7 @@ const initial = [...videos].reverse();
 
   <div id="vgrid" class="vids">
     {initial.map((v) => (
-      <a class="vid" data-date={v.date} href={`https://www.youtube.com/watch?v=${v.id}`}>
+      <a class="vid" data-date={v.date} data-by={v.by} href={`https://www.youtube.com/watch?v=${v.id}`}>
         <span class="vid__thumb"><img src={`/media/yt/${v.id}.jpg`} alt="" loading="lazy" decoding="async" /><span class="play" aria-hidden="true">▶</span></span>
         <span class="vid__title">{v.title}</span>
         <span class="vid__date">{stamp(v.date)}</span>
@@ -97,7 +97,15 @@ const initial = [...videos].reverse();
       sort.addEventListener('change', render);
       fetch('/api/videos')
         .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then((list) => { all = list; render(); })
+        .then((list) => {
+          // The API only knows my channel: keep the built-in videos from other channels.
+          const ids = new Set(list.map((v) => v.id));
+          const others = [...grid.querySelectorAll('.vid[data-by]')]
+            .map((a) => ({ id: new URL(a.href).searchParams.get('v'), title: a.querySelector('.vid__title').textContent, date: a.dataset.date, local: true }))
+            .filter((v) => !ids.has(v.id));
+          all = list.concat(others);
+          render();
+        })
         .catch(() => {
           // API unreachable: search and sort the built-in list instead.
           all = [...grid.querySelectorAll('.vid')].map((a) => ({
