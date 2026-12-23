@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site';
+import { SITE, PERSON } from '../site';
 import SkillYears from '../components/SkillYears.astro';
 
 // Built from my four résumés. Public page: no phone number or street address.
@@ -175,8 +175,14 @@ const independent: Entry[] = [
 ];
 
 ---
-<Base title="About & Résumé" description="About Rapheal Robinson, site reliability engineer and game developer, with his résumé.">
+<Base
+  title="About & Résumé"
+  type="profile"
+  description="About Rapheal Robinson, site reliability engineer, software engineer and game developer in the Chicago area, Illinois, with his résumé."
+  schema={{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: PERSON }}
+>
   <h1>About</h1>
+  <p class="dim">Want a copy to keep? <a href="/resume">Download my résumé as a PDF</a>, in a DevOps and SRE version and a software engineer version.</p>
   <div class="prose">
     <p>
       SRE apprentice at Vail Systems and founder of Tidan Games. I've been making multiplayer games since 2018,

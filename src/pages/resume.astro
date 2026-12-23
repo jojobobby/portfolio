@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, PERSON } from '../site';
+
+// Both PDFs live in public/resume/. Descriptive file names help search engines and anyone
+// who saves the file. Keep the sitemap's customPages (astro.config.mjs) in step with this list.
+const resumes = [
+  {
+    heading: 'DevOps and site reliability engineering',
+    focus: 'CI/CD, Kubernetes, GitOps with Argo CD, Terraform, AWS and observability.',
+    file: '/resume/rapheal-robinson-resume-devops-site-reliability-engineer.pdf',
+    label: 'Download the DevOps and SRE résumé (PDF, 2 pages)',
+  },
+  {
+    heading: 'Software engineering, C# and .NET',
+    focus: 'Eight years of C# and .NET, ASP.NET Core, performance work, testing and production support.',
+    file: '/resume/rapheal-robinson-resume-software-engineer-csharp-dotnet.pdf',
+    label: 'Download the C# and .NET software engineer résumé (PDF, 2 pages)',
+  },
+];
+
+const description =
+  'Download Rapheal Robinson’s résumé: site reliability and DevOps engineer, and C#/.NET software engineer, in the Chicago area, Illinois. Two PDF versions.';
+---
+<Base
+  fullTitle={`${SITE.name} Résumé | Site Reliability, DevOps and Software Engineer`}
+  description={description}
+  type="profile"
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    name: `${SITE.name} résumé`,
+    url: 'https://rrobinson.me/resume',
+    mainEntity: PERSON,
+    hasPart: resumes.map((r) => ({
+      '@type': 'DigitalDocument',
+      name: `${SITE.name} résumé: ${r.heading}`,
+      encodingFormat: 'application/pdf',
+      url: new URL(r.file, Astro.site).toString(),
+    })),
+  }}
+>
+  <h1>{SITE.name}, résumé</h1>
+  <p class="lede">
+    Site reliability, DevOps and software engineer in the Chicago area, Illinois. There are two versions of my
+    résumé, so pick the one closest to the role. The full history is on <a href="/about">About &amp; Résumé</a>.
+  </p>
+
+  <div class="resumes">
+    {resumes.map((r) => (
+      <section class="resume-card">
+        <h2>{r.heading}</h2>
+        <p>{r.focus}</p>
+        <p class="actions">
+          <a class="btn" href={r.file} download>{r.label}</a>
+          <a class="btn btn--ghost" href={r.file}>Open in the browser</a>
+        </p>
+      </section>
+    ))}
+  </div>
+
+  <p class="dim">Updated December 2026. Questions or an interview: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</Base>
+
+<style>
+  .resumes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin: 24px 0; }
+  .resume-card { background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .resume-card h2 { margin-top: 0; font-size: 1.15rem; }
+  .resume-card .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>

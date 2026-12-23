@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectTile from '../components/ProjectTile.astro';
 import YouTube from '../components/YouTube.astro';
-import { SITE } from '../site';
+import { SITE, PERSON } from '../site';
 import { videos, stamp } from '../data/videos';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -45,7 +45,7 @@ const highlights = [
 
 // Videos: src/data/videos.json (oldest first). Thumbnails are local copies: scripts/fetch-thumbnails.mjs.
 ---
-<Base>
+<Base schema={{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: 'https://rrobinson.me/', author: PERSON }}>
   <section class="hero">
     <div class="hero__text">
       <h1 class="hero__title">I make multiplayer games <span class="accent">and run the servers they live on.</span></h1>
@@ -53,7 +53,7 @@ const highlights = [
       <div class="actions">
         <a class="btn" href="#studio">Projects</a>
         <a class="btn btn--ghost" href={SITE.youtube}>YouTube</a>
-        <a class="btn btn--ghost" href="/about">Résumé</a>
+        <a class="btn btn--ghost" href="/resume">Résumé</a>
       </div>
     </div>
     <div class="hero__video">
