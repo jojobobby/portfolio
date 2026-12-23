@@ -12,7 +12,21 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const project = post.data.project ? await getEntry('projects', post.data.project) : undefined;
 ---
-<Base title={post.data.title} description={post.data.summary}>
+<Base
+  title={post.data.title}
+  description={post.data.summary}
+  type="article"
+  published={post.data.date}
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.summary,
+    datePublished: post.data.date.toISOString().slice(0, 10),
+    url: new URL(`/writing/${post.id}`, Astro.site).toString(),
+    author: { '@type': 'Person', '@id': 'https://rrobinson.me/#person', name: 'Rapheal Robinson', url: 'https://rrobinson.me/' },
+  }}
+>
   <p><a href="/writing">← Blog &amp; Chat</a></p>
   <header class="project-head">
     <span class="tile__role">{post.data.kind}{post.data.tag ? ` ${post.data.tag}` : ''} <span class="post-date">{post.data.date.toISOString().slice(0, 10)}</span></span>
