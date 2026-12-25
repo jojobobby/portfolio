@@ -1,0 +1,8 @@
+flowchart TB
+  list["I add a server to a list<br/>and push it"] --> plan["Terraform checks the plan,<br/>the price and a spending cap"]
+  plan --> order["Terraform orders the server"]
+  order --> state[("State, kept with history")]
+  order --> ansible["Ansible installs k3s,<br/>ingress and certificates"]
+  ansible --> argo["Ansible installs Argo CD"]
+  argo --> apps["Argo CD installs<br/>everything else from Git"]
+  class list,plan,order,state,ansible,argo,apps planned

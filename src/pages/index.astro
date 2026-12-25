@@ -10,6 +10,7 @@ const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.da
 const professional = all.filter((p) => p.data.section === 'professional');
 const studio = all.filter((p) => p.data.section === 'studio');
 const earlier = all.filter((p) => p.data.section === 'earlier');
+const planned = all.filter((p) => p.data.section === 'planned');
 const posts = (await getCollection('writing')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 // The headline facts, each linked to the page or post that backs it up.
@@ -81,6 +82,14 @@ const highlights = [
   <h2 class="section-title" id="professional">Professional</h2>
   <hr class="section-rule" />
   <div class="tiles">{professional.map((p) => <ProjectTile project={p} />)}</div>
+
+  <h2 class="section-title" id="planned">Planned</h2>
+  <hr class="section-rule" />
+  <div class="earlier">
+    {planned.map((p) => (
+      <a href={`/projects/${p.id}`}><strong>{p.data.title}</strong><div class="meta">{p.data.summary}</div></a>
+    ))}
+  </div>
 
   <h2 class="section-title">Earlier</h2>
   <hr class="section-rule" />

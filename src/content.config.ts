@@ -11,7 +11,7 @@ const projects = defineCollection({
     org: z.string(),
     role: z.string(),
     dates: z.string(),
-    section: z.enum(['professional', 'studio', 'earlier']),
+    section: z.enum(['professional', 'studio', 'earlier', 'planned']),
     order: z.number(),
     summary: z.string(),
     tech: z.array(z.string()).default([]),

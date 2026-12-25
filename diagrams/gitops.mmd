@@ -1,0 +1,8 @@
+flowchart TB
+  change["I push a change to Git"] --> ci["GitHub Actions<br/>on my own runners"]
+  ci -->|"tests and builds"| image[("Image registry")]
+  ci -->|"commits the new version"| desired["Git: what should run"]
+  desired -->|"watched by"| argo["Argo CD"]
+  argo -->|"applies the difference"| cluster["Kubernetes cluster"]
+  image -->|"pulled by"| cluster
+  undo["Something broke:<br/>revert the commit"] --> desired

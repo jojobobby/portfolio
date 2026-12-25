@@ -15,9 +15,10 @@ push to main ─► GitHub Actions builds ghcr.io/jojobobby/portfolio:<sha>
 
 | What | Where |
 |---|---|
-| A project (case study) | `src/content/projects/<id>.md` — frontmatter: title, org, role, dates, section (`professional` / `studio` / `earlier`), order, summary, tech, cover, stats |
+| A project (case study) | `src/content/projects/<id>.md` — frontmatter: title, org, role, dates, section (`professional` / `studio` / `earlier` / `planned`), order, summary, tech, cover, stats |
 | A post | `src/content/writing/<id>.md` — frontmatter: title, date, kind (`postmortem` / `engineering` / `design` / `devlog`), summary, project |
 | Images | `public/media/...`, referenced as `/media/...` |
+| Mermaid diagrams | source in `diagrams/*.mmd`; `python scripts/render-diagrams.py` draws them into `public/media/plan/` |
 | Name, links, nav | `src/site.ts` |
 
 ```bash

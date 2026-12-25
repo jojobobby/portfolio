@@ -1,0 +1,7 @@
+flowchart TB
+  root["A root application"] --> list["A folder in Git:<br/>one file per app"]
+  list --> a["Game"] & b["Database"] & c["Monitoring"]
+  a & b & c --> compare{"Does the cluster<br/>match Git?"}
+  compare -->|"yes"| done["Nothing to do"]
+  compare -->|"no"| fix["Argo CD changes the cluster<br/>until it matches"]
+  fix --> compare

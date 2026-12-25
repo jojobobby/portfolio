@@ -1,0 +1,9 @@
+flowchart TB
+  chart["One chart per project"] --> files["Chart repository"]
+  values["One values file per cluster"] --> files
+  files -->|"pinned to a commit"| test["Test repository"]
+  files -->|"pinned to a commit"| prod["Production repository"]
+  test --> argotest["Argo CD on test"]
+  prod --> argoprod["Argo CD on production"]
+  test -.->|"same commit, once it works"| prod
+  class chart,values,files,test,prod,argotest,argoprod planned

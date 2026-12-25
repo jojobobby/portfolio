@@ -1,0 +1,12 @@
+flowchart TB
+  people["Players and visitors"] -->|"web"| edge
+  people -->|"game connections"| apps
+  subgraph node["k3s on one server"]
+    edge["HAProxy ingress<br/>and cert-manager"] --> apps["Games, websites, tools"]
+    vault["OpenBao: secrets"] --> apps
+    apps --> data[("PostgreSQL<br/>and Redis")]
+    apps -->|"watched by"| watch["Prometheus,<br/>Grafana, Loki"]
+  end
+  data -.->|"every PostgreSQL change"| bucket[("Object storage:<br/>continuous backups")]
+  watch ~~~ second["A second server"]
+  class bucket,second planned

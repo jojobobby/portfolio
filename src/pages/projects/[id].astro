@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
 
 export async function getStaticPaths() {
-  const rank = { professional: 0, studio: 1, earlier: 2 };
+  const rank = { professional: 0, studio: 1, earlier: 2, planned: 3 };
   const projects = (await getCollection('projects')).sort(
     (a, b) => rank[a.data.section] - rank[b.data.section] || a.data.order - b.data.order,
   );
